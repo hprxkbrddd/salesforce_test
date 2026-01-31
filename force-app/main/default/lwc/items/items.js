@@ -3,15 +3,14 @@
  */
 
 import { LightningElement, wire } from 'lwc';
-import getItems from '@salesforce/apex/ItemPurchaseController.getItems';
+import getAllItems from '@salesforce/apex/ItemPurchaseController.getAllItems';
 
 export default class Items extends LightningElement {
-    items = [];
+    items;
     error;
     isLoading = true;
 
-    // пока без фильтров/поиска — просто получаем все items
-    @wire(getItems, { family: null, type: null, search: null, limitSize: 200 })
+    @wire(getAllItems)
     wiredItems({ data, error }) {
         this.isLoading = false;
 

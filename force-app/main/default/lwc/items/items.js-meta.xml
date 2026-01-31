@@ -3,5 +3,8 @@
     <apiVersion>65.0</apiVersion>
     <description>Items</description>
     <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__AppPage</target>
+    </targets>
     <masterLabel>Items</masterLabel>
 </LightningComponentBundle>
