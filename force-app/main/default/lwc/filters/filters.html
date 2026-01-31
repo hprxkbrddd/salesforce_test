@@ -1,0 +1,57 @@
+<!--
+ - Created by hprxkbrd on 1/31/26.
+ -->
+
+<!-- Filters -->
+<template>
+    <div class="slds-p-around_small">
+        <div class="slds-grid slds-wrap slds-gutters_small">
+
+            <!-- Family -->
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-combobox
+                        name="family"
+                        label="Family"
+                        value={family}
+                        placeholder="Select Family"
+                        options={familyOptions}
+                        onchange={handleFamilyChange}>
+                </lightning-combobox>
+            </div>
+
+            <!-- Type -->
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-combobox
+                        name="type"
+                        label="Type"
+                        value={type}
+                        placeholder="Select Type"
+                        options={typeOptions}
+                        onchange={handleTypeChange}>
+                </lightning-combobox>
+            </div>
+
+            <!-- Buttons -->
+            <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                <div class="slds-grid slds-gutters_small">
+                    <div class="slds-col slds-size_1-of-2">
+                        <button
+                                class="slds-button slds-button_brand slds-size_1-of-1"
+                                onclick={onFilterApplyClick}>
+                            Apply
+                        </button>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <button
+                                class="slds-button slds-button_neutral slds-size_1-of-1"
+                                onclick={onFilterResetClick}>
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</template>
