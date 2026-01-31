@@ -1,0 +1,44 @@
+<!-- itemCard.html -->
+<template>
+    <article class="slds-card slds-p-around_small">
+        <div class="slds-text-heading_small slds-truncate" title={itemName}>
+            {itemName}
+        </div>
+
+        <div class="slds-m-top_x-small slds-grid slds-wrap slds-gutters_small slds-align_absolute-center">
+            <div class="slds-col slds-size_1-of-1 slds-text-align_center">
+                <template if:true={hasImage}>
+                    <img
+                            src={itemImageUrl}
+                            alt={itemName}
+                            class="slds-m-bottom_x-small"
+                            style="max-height:110px; max-width:100%; object-fit:contain;"
+                    />
+                </template>
+                <template if:false={hasImage}>
+                    <div class="slds-box slds-text-color_weak slds-text-body_small" style="height:110px;">
+                        no image
+                    </div>
+                </template>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-text-body_small slds-text-align_center slds-truncate"
+                 title={itemDescription}>
+                {itemDescription}
+            </div>
+        </div>
+
+        <div class="slds-m-top_small slds-grid slds-gutters_small">
+            <div class="slds-col slds-size_1-of-2">
+                <button class="slds-button slds-button_neutral slds-size_1-of-1" onclick={onDetailsClick}>
+                    Details
+                </button>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <button class="slds-button slds-button_brand slds-size_1-of-1" onclick={onAddClick} disabled={addDisabled}>
+                    Add
+                </button>
+            </div>
+        </div>
+    </article>
+</template>
