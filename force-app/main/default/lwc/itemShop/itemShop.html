@@ -1,0 +1,38 @@
+<!--
+ - Created by hprxkbrd on 2/1/26.
+ -->
+
+<!-- Item Shop -->
+<template>
+    <!-- TOP BAR -->
+    <header class="topbar slds-p-around_medium slds-m-bottom_medium">
+        <c-header ></c-header>
+    </header>
+
+    <!-- BODY -->
+    <div class="body slds-grid slds-gutters">
+        <!-- LEFT CONTENT -->
+        <main class="slds-col slds-size_1-of-1 slds-large-size_3-of-4">
+            <!-- SEARCH -->
+            <c-search >
+
+            </c-search>
+
+            <!-- ITEMS GRID -->
+            <section class="items-grid">
+                <c-items >
+
+                </c-items>
+            </section>
+        </main>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="slds-col slds-size_1-of-1 slds-large-size_1-of-4">
+            <section class="filters-panel slds-p-around_medium">
+                <c-filters >
+
+                </c-filters>
+            </section>
+        </aside>
+    </div>
+</template>

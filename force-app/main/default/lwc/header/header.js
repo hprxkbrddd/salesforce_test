@@ -7,7 +7,6 @@ import { getRecord } from 'lightning/uiRecordApi';
 import USER_ID from '@salesforce/user/Id';
 import CreateItemModal from 'c/createItemModal';
 import createItem from '@salesforce/apex/ItemPurchaseController.createItem';
-import { refreshView } from 'lightning/refresh';
 
 const FIELDS = [
     'Account.Name',
