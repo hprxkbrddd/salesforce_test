@@ -1,0 +1,84 @@
+<!--
+ - Created by hprxkbrd on 1/31/26.
+ -->
+
+<!-- Create Item Modal -->
+<template>
+    <lightning-modal-header label="Create Item"></lightning-modal-header>
+
+    <lightning-modal-body>
+        <div class="slds-grid slds-wrap slds-gutters">
+
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-input
+                        label="Name"
+                        value={name}
+                        onchange={handleNameChange}
+                        required>
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-textarea
+                        label="Description"
+                        value={description}
+                        onchange={handleDescriptionChange}>
+                </lightning-textarea>
+            </div>
+
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-combobox
+                        label="Family"
+                        options={familyOptions}
+                        value={family}
+                        onchange={handleFamilyChange}
+                        required>
+                </lightning-combobox>
+            </div>
+
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-combobox
+                        label="Type"
+                        options={typeOptions}
+                        value={type}
+                        onchange={handleTypeChange}
+                        required>
+                </lightning-combobox>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-input
+                        type="url"
+                        label="Image URL"
+                        value={imageUrl}
+                        onchange={handleImageChange}>
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-input
+                        type="number"
+                        label="Price"
+                        value={price}
+                        onchange={handlePriceChange}
+                        required>
+                </lightning-input>
+            </div>
+
+        </div>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <lightning-button
+                label="Cancel"
+                onclick={handleCancel}>
+        </lightning-button>
+
+        <lightning-button
+                variant="brand"
+                label="Save"
+                class="slds-m-left_small"
+                onclick={handleSave}>
+        </lightning-button>
+    </lightning-modal-footer>
+</template>

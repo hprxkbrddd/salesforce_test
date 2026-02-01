@@ -5,6 +5,9 @@ import { LightningElement, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
 import { getRecord } from 'lightning/uiRecordApi';
 import USER_ID from '@salesforce/user/Id';
+import CreateItemModal from 'c/createItemModal';
+import createItem from '@salesforce/apex/ItemPurchaseController.createItem';
+import { refreshView } from 'lightning/refresh';
 
 const FIELDS = [
     'Account.Name',
@@ -39,7 +42,31 @@ export default class Header extends LightningElement {
     }
 
     get isManager() {
-         console.log('IS MANAGERF: '+this.userRecord.data?.fields?.IsManager__c?.value);
         return this.userRecord.data?.fields?.IsManager__c?.value ?? false;
+    }
+
+    async handleCreateItem(){
+        const res = await CreateItemModal.open({
+            size: 'small'
+        });
+
+        if (!res) {
+            return; // cancel
+        }
+
+        const priceNum = res.price === '' || res.price == null ? null : Number(res.price);
+
+        const itemId = await createItem({
+          req: {
+            name: res.name,
+            description: res.description,
+            type: res.type,
+            family: res.family,
+            price: priceNum
+          }
+        });
+
+        window.location.reload();
+        console.log(itemId);
     }
 }
