@@ -7,6 +7,7 @@ import { LightningElement, api } from 'lwc';
 export default class Filters extends LightningElement {
     @api family = null;
     @api type = null;
+    @api itemsFound;
 
     familyOptions = [
         { label: 'All', value: '' },

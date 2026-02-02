@@ -11,6 +11,7 @@ export default class ItemShop extends LightningElement {
     search = '';
     familyFilter;
     typeFilter;
+    itemsFound;
 
     itemsShown = [];
     error;
@@ -19,6 +20,31 @@ export default class ItemShop extends LightningElement {
     connectedCallback() {
         this.loadItems(); // первичная загрузка (без фильтров)
     }
+
+    async loadItems() {
+            this.isLoading = true;
+            this.error = undefined;
+
+            try {
+                this.itemsShown = await searchItems({
+                    req: {
+                        searchValue: this.search,
+                        family: this.familyFilter,
+                        type: this.typeFilter
+                    }
+                });
+                this.itemsFound = this.itemsShown.length;
+                console.log("items: "+this.itemsFound);
+                console.log("search: "+this.search);
+                console.log("fam: "+ this.familyFilter);
+            } catch (err) {
+                this.itemsShown = [];
+                this.itemsFound = 0;
+                this.error = err;
+            } finally {
+                this.isLoading = false;
+            }
+        }
 
     async handleCreateItem(){
         const res = await CreateItemModal.open({
@@ -42,7 +68,7 @@ export default class ItemShop extends LightningElement {
             }
         });
 
-        window.location.reload();
+        loadItems()
         console.log(itemId);
     }
 
@@ -58,31 +84,7 @@ export default class ItemShop extends LightningElement {
                 this.loadItems();
         }
 
-    async loadItems() {
-        this.isLoading = true;
-        this.error = undefined;
-
-        try {
-            this.itemsShown = await searchItems({
-                req: {
-                    searchValue: this.search,
-                    family: this.familyFilter,
-                    type: this.typeFilter
-                }
-            });
-            console.log("items: "+this.itemsShown.length);
-            console.log("search: "+this.search);
-            console.log("fam: "+ this.familyFilter);
-        } catch (err) {
-            this.itemsShown = [];
-            this.error = err;
-        } finally {
-            this.isLoading = false;
-        }
-    }
-
     handleSearchChange(e){
         this.search = e.detail.value ?? '';
     }
-
 }
