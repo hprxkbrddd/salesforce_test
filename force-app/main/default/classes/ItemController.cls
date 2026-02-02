@@ -2,7 +2,7 @@
  * Created by hprxkbrd on 1/31/26.
  */
 
-public with sharing class ItemPurchaseController {
+public with sharing class ItemController {
     public class CreateItemRequest {
         @AuraEnabled public String name { get; set; }
         @AuraEnabled public String description { get; set; }
@@ -16,16 +16,6 @@ public with sharing class ItemPurchaseController {
         @AuraEnabled public String searchValue { get; set; }
         @AuraEnabled public String family { get; set; }
         @AuraEnabled public String type { get; set; }
-    }
-
-    @AuraEnabled(Cacheable=true)
-    public static List<Item__c> getAllItems() {
-        return [
-                SELECT Id, Name, Description__c, Family__c, Image__c, Price__c, Type__c
-                FROM Item__c
-                ORDER BY Name
-                LIMIT 50
-        ];
     }
 
     @AuraEnabled
