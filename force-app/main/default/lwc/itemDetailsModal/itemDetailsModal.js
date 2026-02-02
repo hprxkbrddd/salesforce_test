@@ -2,7 +2,7 @@
  * Created by hprxkbrd on 2/2/26.
  */
 
-import { LightningModal } from 'lightning/modal';
+import LightningModal from 'lightning/modal';
 import { api } from 'lwc'
 
 export default class ItemDetailsModal extends LightningModal {
