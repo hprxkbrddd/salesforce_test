@@ -1,5 +1,6 @@
 // itemCard.js
 import { LightningElement, api } from 'lwc';
+import ItemDetailsModal from 'c/itemDetailsModal';
 
 export default class ItemCard extends LightningElement {
     /**
@@ -35,14 +36,16 @@ export default class ItemCard extends LightningElement {
         return Boolean(this.itemImage);
     }
 
-    onDetailsClick() {
-        this.dispatchEvent(
-            new CustomEvent('details', {
-                detail: { itemId: this.itemId, item: this.item },
-                bubbles: true,
-                composed: true
-            })
-        );
+    async onDetailsClick() {
+        await ItemDetailsModal.open({
+            size: 'small',
+            name: this.itemName,
+            description: this.itemDescription,
+            image: this.itemImage,
+            family: this.item?.Family__c,
+            type: this.item?.Type__c,
+            price: this.item?.Price__c
+        });
     }
 
     onAddClick() {

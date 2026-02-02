@@ -38,14 +38,4 @@ export default class Items extends LightningElement {
             })
         );
     }
-
-    handleDetails(event) {
-        this.dispatchEvent(
-            new CustomEvent('details', {
-                detail: event.detail,
-                bubbles: true,
-                composed: true
-            })
-        );
-    }
 }

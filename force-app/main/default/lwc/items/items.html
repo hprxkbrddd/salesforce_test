@@ -9,7 +9,7 @@
             <div class="slds-grid slds-wrap slds-gutters_small">
                 <template for:each={items} for:item="item">
                     <div key={item.Id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
-                        <c-item-card item={item} onadd={handleAdd} ondetails={handleDetails}></c-item-card>
+                        <c-item-card item={item} onadd={handleAdd}></c-item-card>
                     </div>
                 </template>
             </div>
