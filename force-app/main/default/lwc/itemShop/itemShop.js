@@ -4,8 +4,8 @@
 
 import { LightningElement } from 'lwc';
 import CreateItemModal from 'c/createItemModal';
-import createItem from '@salesforce/apex/ItemPurchaseController.createItem';
-import searchItems from '@salesforce/apex/ItemPurchaseController.searchItems';
+import createItem from '@salesforce/apex/ItemController.createItem';
+import searchItems from '@salesforce/apex/ItemController.searchItems';
 
 export default class ItemShop extends LightningElement {
     search = '';
