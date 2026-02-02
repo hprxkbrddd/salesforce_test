@@ -8,6 +8,7 @@ public with sharing class ItemPurchaseController {
         @AuraEnabled public String description { get; set; }
         @AuraEnabled public String type { get; set; }
         @AuraEnabled public String family { get; set; }
+        @AuraEnabled public String imageUrl { get; set; }
         @AuraEnabled public Decimal price { get; set; }
     }
 
@@ -42,6 +43,7 @@ public with sharing class ItemPurchaseController {
                 Description__c = req.description,
                 Type__c = req.type,
                 Family__c = req.family,
+                Image__c = req.imageUrl,
                 Price__c = req.price
         );
 

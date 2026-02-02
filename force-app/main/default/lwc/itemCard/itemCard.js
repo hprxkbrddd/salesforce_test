@@ -27,12 +27,12 @@ export default class ItemCard extends LightningElement {
         return this.item?.Description__c ?? '';
     }
 
-    get itemImageUrl() {
-        return this.item?.ImageUrl__c ?? '';
+    get itemImage() {
+        return this.item?.Image__c ?? '';
     }
 
     get hasImage() {
-        return Boolean(this.itemImageUrl);
+        return Boolean(this.itemImage);
     }
 
     onDetailsClick() {

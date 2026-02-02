@@ -64,11 +64,12 @@ export default class ItemShop extends LightningElement {
                 description: res.description,
                 type: res.type,
                 family: res.family,
+                imageUrl: res.imageUrl,
                 price: priceNum
             }
         });
 
-        loadItems()
+        this.loadItems()
         console.log(itemId);
     }
 
