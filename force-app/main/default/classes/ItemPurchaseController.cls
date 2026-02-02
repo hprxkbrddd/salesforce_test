@@ -61,7 +61,7 @@ public with sharing class ItemPurchaseController {
 
         List<List<SObject>> res = [
                 FIND :search
-                IN NAME FIELDS
+                IN ALL FIELDS
                 RETURNING Item__c(Id)
         ];
 
