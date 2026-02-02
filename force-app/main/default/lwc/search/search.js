@@ -5,15 +5,20 @@
 import { LightningElement, api } from 'lwc';
 
 export default class Search extends LightningElement {
-    @api search = '';
 
     handleChange(event) {
-        this.search = event.target.value;
+        this.dispatchEvent(new CustomEvent('change', {
+            detail: {value: event.target.value}
+        }));
+    }
 
-        this.dispatchEvent(
-            new CustomEvent('searchchange', {
-                detail: { value: this.search }
-            })
-        );
+    handleSearchClick() {
+        this.dispatchEvent(new CustomEvent('search'));
+    }
+
+    handleKeyDown(e) {
+        if (e.key === 'Enter') {
+            this.handleSearchClick();
+        }
     }
 }

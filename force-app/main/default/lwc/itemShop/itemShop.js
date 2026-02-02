@@ -2,7 +2,7 @@
  * Created by hprxkbrd on 2/1/26.
  */
 
-import { LightningElement, wire } from 'lwc';
+import { LightningElement } from 'lwc';
 import CreateItemModal from 'c/createItemModal';
 import createItem from '@salesforce/apex/ItemPurchaseController.createItem';
 import searchItems from '@salesforce/apex/ItemPurchaseController.searchItems';
@@ -46,16 +46,17 @@ export default class ItemShop extends LightningElement {
         console.log(itemId);
     }
 
-    async handleSearch(e) {
-        this.search = e.detail.value ?? '';
-        await this.loadItems();
-    }
-
     handleFilterApply(e){
             this.familyFilter = e.detail.family;
             this.typeFilter = e.detail.type;
             this.loadItems();
     }
+
+    handleFilterReset(){
+                this.familyFilter = null;
+                this.typeFilter = null;
+                this.loadItems();
+        }
 
     async loadItems() {
         this.isLoading = true;
@@ -81,7 +82,7 @@ export default class ItemShop extends LightningElement {
     }
 
     handleSearchChange(e){
-        this.search = e.detail.value;
+        this.search = e.detail.value ?? '';
     }
 
 }

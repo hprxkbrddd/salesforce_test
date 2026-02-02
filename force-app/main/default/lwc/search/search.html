@@ -8,9 +8,16 @@
         <lightning-input
                 type="search"
                 label="Search"
-                placeholder="Search by name or description"
-                value={search}
+                placeholder="Enter item name"
                 onchange={handleChange}>
         </lightning-input>
+
+        <div class="slds-m-top_small">
+            <lightning-button
+                    label="Search"
+                    variant="brand"
+                    onclick={handleSearchClick}>
+            </lightning-button>
+        </div>
     </div>
 </template>

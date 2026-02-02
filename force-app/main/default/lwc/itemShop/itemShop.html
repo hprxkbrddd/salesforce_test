@@ -14,24 +14,31 @@
         <!-- LEFT CONTENT -->
         <main class="slds-col slds-size_1-of-1 slds-large-size_3-of-4">
             <!-- SEARCH -->
-            <c-search >
-
-            </c-search>
+            <c-search
+                    value={search}
+                    onsearch={loadItems}
+                    onchange={handleSearchChange}
+            ></c-search>
 
             <!-- ITEMS GRID -->
             <section class="items-grid">
-                <c-items >
-
-                </c-items>
+                <c-items
+                        items={itemsShown}
+                        is-loading={isLoading}
+                        error={error}
+                ></c-items>
             </section>
         </main>
 
         <!-- RIGHT SIDEBAR -->
         <aside class="slds-col slds-size_1-of-1 slds-large-size_1-of-4">
             <section class="filters-panel slds-p-around_medium">
-                <c-filters >
-
-                </c-filters>
+                <c-filters
+                    family={familyFilter}
+                    type={typeFilter}
+                    onapply={handleFilterApply}
+                    onreset={handleFilterReset}
+                ></c-filters>
             </section>
         </aside>
     </div>

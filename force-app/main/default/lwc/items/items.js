@@ -2,26 +2,12 @@
  * Created by hprxkbrd on 1/31/26.
  */
 
-import { LightningElement, wire } from 'lwc';
-import getAllItems from '@salesforce/apex/ItemPurchaseController.getAllItems';
+import { LightningElement, api } from 'lwc';
 
 export default class Items extends LightningElement {
-    items;
-    error;
-    isLoading = true;
-
-    @wire(getAllItems)
-    wiredItems({ data, error }) {
-        this.isLoading = false;
-
-        if (data) {
-            this.items = data;
-            this.error = undefined;
-        } else if (error) {
-            this.items = [];
-            this.error = error;
-        }
-    }
+    @api items;
+    @api error;
+    @api isLoading;
 
     get hasItems() {
         return Array.isArray(this.items) && this.items.length > 0;

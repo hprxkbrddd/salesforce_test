@@ -5,8 +5,8 @@
 import { LightningElement, api } from 'lwc';
 
 export default class Filters extends LightningElement {
-    @api family = '';
-    @api type = '';
+    @api family = null;
+    @api type = null;
 
     familyOptions = [
         { label: 'All', value: '' },
@@ -24,38 +24,66 @@ export default class Filters extends LightningElement {
         { label: 'Type 4', value: 'Type 4' }
     ];
 
-    handleFamilyChange(event) {
-        this.family = event.detail.value;
+    draftFamily = null;
+    draftType = null;
+
+    connectedCallback() {
+        this.syncDraftFromApi();
     }
 
-    handleTypeChange(event) {
-        this.type = event.detail.value;
+    // если родитель обновит @api после рендера — синхронизируем черновик
+    renderedCallback() {
+        // дешёвый guard, чтобы не гонять присваивания бесконечно
+        if (this._draftSyncedOnce !== true) {
+            this.syncDraftFromApi();
+            this._draftSyncedOnce = true;
+        }
+    }
+
+    syncDraftFromApi() {
+        this.draftFamily = this.family ?? null;
+        this.draftType = this.type ?? null;
+    }
+
+    // биндинги в HTML должны ссылаться на family/type, поэтому прокидываем draft через getters
+    get familyValue() {
+        return this.draftFamily;
+    }
+
+    get typeValue() {
+        return this.draftType;
+    }
+
+    handleFamilyChange(e) {
+        this.draftFamily = e.detail.value || null;
+    }
+
+    handleTypeChange(e) {
+        this.draftType = e.detail.value || null;
     }
 
     onFilterApplyClick() {
         this.dispatchEvent(
-            new CustomEvent('filtersapply', {
-                            detail: {
-                                family: this.family,
-                                type: this.type
-                            },
-                            bubbles: true,
-                            composed: true
-                        })
-
-        )
+            new CustomEvent('apply', {
+                detail: {
+                    family: this.draftFamily,
+                    type: this.draftType
+                }
+            })
+        );
     }
 
     onFilterResetClick() {
-            this.family = '';
-            this.type = '';
+        this.draftFamily = null;
+        this.draftType = null;
 
-            this.dispatchEvent(
-                new CustomEvent('filtersreset', {
-                    detail: { family: this.family, type: this.type },
-                    bubbles: true,
-                    composed: true
-                })
-            );
-        }
+        this.dispatchEvent(
+            new CustomEvent('reset', {
+                detail: {
+                    family: null,
+                    type: null
+                }
+            })
+        );
+    }
 }
