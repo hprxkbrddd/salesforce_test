@@ -7,7 +7,7 @@
     <lightning-modal-header label="Cart"></lightning-modal-header>
 
     <lightning-modal-body>
-        <template if:true={hasItems}>
+        <template lwc:if={hasItems}>
             <div class="slds-m-bottom_small slds-text-body_small slds-text-color_weak">
                 Items: {totalItems} • Grand total: {grandTotal}
             </div>
@@ -100,7 +100,7 @@
             </div>
         </template>
 
-        <template if:false={hasItems}>
+        <template lwc:else>
             <div class="slds-p-around_medium slds-text-align_center slds-text-color_weak">
                 Cart is empty
             </div>

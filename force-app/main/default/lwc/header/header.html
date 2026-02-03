@@ -9,7 +9,7 @@
 
             <!-- Create Item -->
             <div class="slds-col">
-                <template if:true={isManager}>
+                <template lwc:if={isManager}>
                     <lightning-button
                             label="Create Item"
                             onclick={handleCreateClick}>

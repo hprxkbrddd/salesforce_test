@@ -5,7 +5,7 @@
 <!-- Items -->
 <template>
     <div class="slds-p-around_small">
-        <template if:true={hasItems}>
+        <template lwc:if={hasItems}>
             <div class="slds-grid slds-wrap slds-gutters_small">
                 <template for:each={items} for:item="item">
                     <div key={item.Id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
@@ -15,19 +15,19 @@
             </div>
         </template>
 
-        <template if:true={isLoading}>
+        <template lwc:elseif={isLoading}>
             <div class="slds-p-vertical_medium slds-text-align_center">
                 <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
             </div>
         </template>
 
-        <template if:true={hasError}>
+        <template lwc:elseif={hasError}>
             <div class="slds-text-color_error slds-p-vertical_small">
                 {errorMessage}
             </div>
         </template>
 
-        <template if:true={isEmpty}>
+        <template lwc:else>
             <div class="slds-text-color_weak slds-p-vertical_small">
                 No items found.
             </div>

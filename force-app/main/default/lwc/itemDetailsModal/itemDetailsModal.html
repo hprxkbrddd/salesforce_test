@@ -12,7 +12,7 @@
             <!-- Image -->
             <div class="slds-grid slds-grid_align-center slds-m-bottom_medium">
                 <div class="slds-col slds-size_1-of-1 slds-text-align_center">
-                    <template if:true={hasImage}>
+                    <template lwc:if={hasImage}>
                         <div class="slds-box slds-theme_default">
                             <img
                                     src={image}
@@ -22,7 +22,7 @@
                             />
                         </div>
                     </template>
-                    <template if:false={hasImage}>
+                    <template lwc:else>
                         <div class="slds-box slds-theme_default slds-text-color_weak slds-text-body_small slds-align_absolute-center"
                              style="height:160px;">
                             no image

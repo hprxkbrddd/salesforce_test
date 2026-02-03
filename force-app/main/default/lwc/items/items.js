@@ -13,10 +13,6 @@ export default class Items extends LightningElement {
         return Array.isArray(this.items) && this.items.length > 0;
     }
 
-    get isEmpty() {
-        return !this.isLoading && !this.hasError && !this.hasItems;
-    }
-
     get hasError() {
         return !!this.error;
     }

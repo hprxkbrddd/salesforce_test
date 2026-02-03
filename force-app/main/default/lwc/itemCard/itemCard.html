@@ -7,7 +7,7 @@
 
         <div class="slds-m-top_x-small slds-grid slds-wrap slds-gutters_small slds-align_absolute-center">
             <div class="slds-col slds-size_1-of-1 slds-text-align_center">
-                <template if:true={hasImage}>
+                <template lwc:if={hasImage}>
                     <img
                             src={itemImage}
                             alt={itemName}
@@ -15,7 +15,7 @@
                             style="max-height:110px; max-width:100%; object-fit:contain;"
                     />
                 </template>
-                <template if:false={hasImage}>
+                <template lwc:else>
                     <div class="slds-box slds-text-color_weak slds-text-body_small" style="height:110px;">
                         no image
                     </div>
