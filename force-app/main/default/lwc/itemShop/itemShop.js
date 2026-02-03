@@ -6,6 +6,7 @@ import { LightningElement, wire } from 'lwc';
 import CreateItemModal from 'c/createItemModal';
 import createItem from '@salesforce/apex/ItemController.createItem';
 import searchItems from '@salesforce/apex/ItemController.searchItems';
+import checkoutCart from '@salesforce/apex/PurchaseController.checkoutCart'
 import ShoppingCart from 'c/shoppingCart'
 import { CurrentPageReference } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
@@ -16,7 +17,6 @@ export default class ItemShop extends LightningElement {
     typeFilter;
 
     accountId;
-
     itemsFound;
     itemsShown = [];
 
@@ -25,6 +25,7 @@ export default class ItemShop extends LightningElement {
     error;
     isLoading = true;
 
+    // PREPARING
     connectedCallback() {
         this.loadItems(); // первичная загрузка (без фильтров)
     }
@@ -33,7 +34,6 @@ export default class ItemShop extends LightningElement {
     setPageRef(pageRef) {
         this.accountId = pageRef?.state?.c__accountId;
     }
-
 
     async loadItems() {
         this.isLoading = true;
@@ -60,6 +60,7 @@ export default class ItemShop extends LightningElement {
         }
     }
 
+    // ITEM CREATION
     async handleCreateItem(){
         const res = await CreateItemModal.open({
             size: 'small',
@@ -69,7 +70,6 @@ export default class ItemShop extends LightningElement {
         if (!res) {
             return; // cancel
         }
-
 
         const priceNum = res.price === '' || res.price == null ? null : Number(res.price);
 
@@ -88,6 +88,7 @@ export default class ItemShop extends LightningElement {
         console.log(itemId);
     }
 
+    // SEARCH AND FILTERING
     handleFilterApply(e){
             this.familyFilter = e.detail.family;
             this.typeFilter = e.detail.type;
@@ -104,6 +105,7 @@ export default class ItemShop extends LightningElement {
         this.search = e.detail.value ?? '';
     }
 
+    // SHOPPING CART
     async handleOpenCart(){
         const res = await ShoppingCart.open({
             size: 'small',
@@ -117,14 +119,29 @@ export default class ItemShop extends LightningElement {
         }
 
         if (res.action === 'checkout'){
+            const cartPositions = res.cartItems.map(row => {
+                return {
+                    itemId: row.itemId,
+                    amount: row.amount,
+                    unitCost: row.unitCost
+                };
+            });
+
+            const purchaseId = await checkoutCart({
+                req: {
+                    clientId: this.accountId,
+                    cart: cartPositions
+                }
+            })
+
+            this.cartItems = [];
             this.dispatchEvent(
                 new ShowToastEvent({
-                    title: 'Processing checkout...',
-                    message: 'Processing checkout...',
-                    variant:  'success'
+                    title: 'Checkout successful',
+                    message: 'Purchase id: '+purchaseId,
+                    variant: 'success'
                 })
-            );
-            this.cartItems = [];
+            )
         }
     }
 
