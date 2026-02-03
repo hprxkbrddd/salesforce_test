@@ -3,16 +3,6 @@ import { LightningElement, api } from 'lwc';
 import ItemDetailsModal from 'c/itemDetailsModal';
 
 export default class ItemCard extends LightningElement {
-    /**
-     * item expected shape (пример):
-     * {
-     *   Id: 'a01...',
-     *   Name: 'Item name',
-     *   Description__c: '...',
-     *   ImageUrl__c: 'https://...',
-     *   Price__c: 10
-     * }
-     */
     @api item;
     @api addDisabled = false;
 
@@ -49,11 +39,21 @@ export default class ItemCard extends LightningElement {
     }
 
     onAddClick() {
+        console.log(
+            '[ItemCard] add click',
+            'itemId=', this.item?.Id,
+            'name=', this.itemName,
+            'description=', this.itemDescription,
+            'price=', this.item?.Price__c
+        );
         this.dispatchEvent(
             new CustomEvent('add', {
-                detail: { itemId: this.itemId, item: this.item },
-                bubbles: true,
-                composed: true
+                detail: {
+                    itemId: this.item?.Id,
+                    name: this.itemName,
+                    description: this.itemDescription,
+                    price: this.item?.Price__c
+                }
             })
         );
     }

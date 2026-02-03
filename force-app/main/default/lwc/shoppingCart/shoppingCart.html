@@ -1,0 +1,128 @@
+<!--
+ - Created by hprxkbrd on 2/2/26.
+ -->
+
+<!-- Shopping Cart -->
+<template>
+    <lightning-modal-header label="Cart"></lightning-modal-header>
+
+    <lightning-modal-body>
+        <template if:true={hasItems}>
+            <div class="slds-m-bottom_small slds-text-body_small slds-text-color_weak">
+                Items: {totalItems} • Grand total: {grandTotal}
+            </div>
+
+            <div class="slds-scrollable_y" style="max-height: 55vh;">
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                    <thead>
+                    <tr class="slds-line-height_reset">
+                        <th scope="col" style="width: 42%;">
+                            <div class="slds-truncate" title="Item">Item</div>
+                        </th>
+                        <th scope="col" style="width: 18%;">
+                            <div class="slds-truncate" title="Unit Cost">Unit Cost</div>
+                        </th>
+                        <th scope="col" style="width: 16%;">
+                            <div class="slds-truncate" title="Amount">Amount</div>
+                        </th>
+                        <th scope="col" style="width: 18%;">
+                            <div class="slds-truncate" title="Line Total">Line Total</div>
+                        </th>
+                        <th scope="col" style="width: 6%;">
+                            <span class="slds-assistive-text">Actions</span>
+                        </th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <template for:each={localItems} for:item="row">
+                        <tr key={row.itemId} class="slds-hint-parent">
+                            <td>
+                                <div class="slds-truncate" title={row.name}>{row.name}</div>
+                                <div class="slds-text-body_small slds-text-color_weak slds-truncate"
+                                     title={row.description}>
+                                    {row.description}
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="slds-truncate" title={row.unitCost}>{row.unitCost}</div>
+                            </td>
+
+                            <td>
+                                <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                                    <div class="slds-col">
+                                        <lightning-button-icon
+                                                icon-name="utility:dash"
+                                                variant="border-filled"
+                                                alternative-text="Decrease"
+                                                title="Decrease"
+                                                data-id={row.itemId}
+                                                onclick={handleDec}>
+                                        </lightning-button-icon>
+                                    </div>
+
+                                    <div class="slds-col slds-text-align_center" style="min-width: 2.5rem;">
+                                        {row.amount}
+                                    </div>
+
+                                    <div class="slds-col">
+                                        <lightning-button-icon
+                                                icon-name="utility:add"
+                                                variant="border-filled"
+                                                alternative-text="Increase"
+                                                title="Increase"
+                                                data-id={row.itemId}
+                                                onclick={handleInc}>
+                                        </lightning-button-icon>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="slds-truncate" title={row.lineTotal}>{row.lineTotal}</div>
+                            </td>
+
+                            <td class="slds-text-align_right">
+                                <lightning-button-icon
+                                        icon-name="utility:delete"
+                                        variant="bare"
+                                        alternative-text="Remove"
+                                        title="Remove"
+                                        data-id={row.itemId}
+                                        onclick={handleRemove}>
+                                </lightning-button-icon>
+                            </td>
+                        </tr>
+                    </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+
+        <template if:false={hasItems}>
+            <div class="slds-p-around_medium slds-text-align_center slds-text-color_weak">
+                Cart is empty
+            </div>
+        </template>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <div class="slds-grid slds-grid_align-end slds-gutters_small">
+            <div class="slds-col">
+                <lightning-button
+                        label="Apply"
+                        onclick={handleApply}>
+                </lightning-button>
+            </div>
+
+            <div class="slds-col">
+                <lightning-button
+                        variant="brand"
+                        label="Checkout"
+                        onclick={handleCheckout}>
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-modal-footer>
+</template>

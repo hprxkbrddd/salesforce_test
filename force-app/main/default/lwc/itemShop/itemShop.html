@@ -6,7 +6,13 @@
 <template>
     <!-- TOP BAR -->
     <header class="topbar slds-p-around_medium slds-m-bottom_medium">
-        <c-header oncreate={handleCreateItem}></c-header>
+        <c-header
+                oncreate={handleCreateItem}
+                onopencart={handleOpenCart}
+                account-id={accountId}
+                account-number={}
+                account-industry={}
+        ></c-header>
     </header>
 
     <!-- BODY -->
@@ -26,6 +32,7 @@
                         items={itemsShown}
                         is-loading={isLoading}
                         error={error}
+                        onadd={handleAdd}
                 ></c-items>
             </section>
         </main>

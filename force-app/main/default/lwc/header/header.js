@@ -1,11 +1,9 @@
 /**
  * Created by hprxkbrd on 1/31/26.
  */
-import { LightningElement, wire } from 'lwc';
-import { CurrentPageReference } from 'lightning/navigation';
-import { getRecord } from 'lightning/uiRecordApi';
+import { LightningElement, wire, api } from 'lwc';
 import USER_ID from '@salesforce/user/Id';
-
+import { getRecord } from 'lightning/uiRecordApi';
 const FIELDS = [
     'Account.Name',
     'Account.AccountNumber',
@@ -13,12 +11,7 @@ const FIELDS = [
 ];
 
 export default class Header extends LightningElement {
-    accountId;
-
-    @wire(CurrentPageReference)
-    setPageRef(pageRef) {
-        this.accountId = pageRef?.state?.c__accountId;
-    }
+    @api accountId;
 
     @wire(getRecord, { recordId: USER_ID, fields: ['User.IsManager__c'] })
     userRecord;
@@ -44,5 +37,9 @@ export default class Header extends LightningElement {
 
     handleCreateClick(){
         this.dispatchEvent(new CustomEvent('create'));
+    }
+
+    handleOpenCart(){
+        this.dispatchEvent(new CustomEvent('opencart'));
     }
 }

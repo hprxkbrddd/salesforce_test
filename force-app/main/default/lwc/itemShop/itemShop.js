@@ -2,18 +2,26 @@
  * Created by hprxkbrd on 2/1/26.
  */
 
-import { LightningElement } from 'lwc';
+import { LightningElement, wire } from 'lwc';
 import CreateItemModal from 'c/createItemModal';
 import createItem from '@salesforce/apex/ItemController.createItem';
 import searchItems from '@salesforce/apex/ItemController.searchItems';
+import ShoppingCart from 'c/shoppingCart'
+import { CurrentPageReference } from 'lightning/navigation';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 
 export default class ItemShop extends LightningElement {
     search = '';
     familyFilter;
     typeFilter;
-    itemsFound;
 
+    accountId;
+
+    itemsFound;
     itemsShown = [];
+
+    cartItems = [];
+
     error;
     isLoading = true;
 
@@ -21,34 +29,41 @@ export default class ItemShop extends LightningElement {
         this.loadItems(); // первичная загрузка (без фильтров)
     }
 
-    async loadItems() {
-            this.isLoading = true;
-            this.error = undefined;
+    @wire(CurrentPageReference)
+    setPageRef(pageRef) {
+        this.accountId = pageRef?.state?.c__accountId;
+    }
 
-            try {
-                this.itemsShown = await searchItems({
-                    req: {
-                        searchValue: this.search,
-                        family: this.familyFilter,
-                        type: this.typeFilter
-                    }
-                });
-                this.itemsFound = this.itemsShown.length;
-                console.log("items: "+this.itemsFound);
-                console.log("search: "+this.search);
-                console.log("fam: "+ this.familyFilter);
-            } catch (err) {
-                this.itemsShown = [];
-                this.itemsFound = 0;
-                this.error = err;
-            } finally {
-                this.isLoading = false;
-            }
+
+    async loadItems() {
+        this.isLoading = true;
+        this.error = undefined;
+
+        try {
+            this.itemsShown = await searchItems({
+                req: {
+                    searchValue: this.search,
+                    family: this.familyFilter,
+                    type: this.typeFilter
+                }
+            });
+            this.itemsFound = this.itemsShown.length;
+            console.log("items: "+this.itemsFound);
+            console.log("search: "+this.search);
+            console.log("fam: "+ this.familyFilter);
+        } catch (err) {
+            this.itemsShown = [];
+            this.itemsFound = 0;
+            this.error = err;
+        } finally {
+            this.isLoading = false;
         }
+    }
 
     async handleCreateItem(){
         const res = await CreateItemModal.open({
-            size: 'small'
+            size: 'small',
+            cartItems: this.cartItems
         });
 
         if (!res) {
@@ -87,5 +102,79 @@ export default class ItemShop extends LightningElement {
 
     handleSearchChange(e){
         this.search = e.detail.value ?? '';
+    }
+
+    async handleOpenCart(){
+        const res = await ShoppingCart.open({
+            size: 'small',
+            cartItems: this.cartItems
+        })
+        if (res == undefined){
+            return;
+        }
+        if (res.action === 'apply'){
+            this.cartItems = res.cartItems;
+        }
+
+        if (res.action === 'checkout'){
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Processing checkout...',
+                    message: 'Processing checkout...',
+                    variant:  'success'
+                })
+            );
+            this.cartItems = [];
+        }
+    }
+
+    handleAdd(e){
+        const { itemId, name, description, price } = e.detail;
+
+        console.log(
+            '[ItemShop] catch add event',
+            'itemId=', itemId,
+            'name=', name,
+            'description=', description,
+            'price=', price
+        );
+
+        let found = false;
+
+        this.cartItems = this.cartItems.map(row => {
+            if (row.itemId !== itemId) return row;
+
+            found = true;
+            const amount = row.amount + 1;
+
+            return {
+                ...row,
+                amount,
+                lineTotal: amount * row.unitCost
+            };
+        });
+
+        if (!found) {
+            this.cartItems = [
+                ...this.cartItems,
+                {
+                    itemId,
+                    name,
+                    description,
+                    accountId: this.accountId,
+                    amount: 1,
+                    unitCost: Number(price),
+                    lineTotal: Number(price)
+                }
+            ];
+        }
+
+        this.dispatchEvent(
+            new ShowToastEvent({
+                title: 'Added to cart',
+                message: 'Item '+name+' has been added to the cart',
+                variant: 'success'
+            })
+        );
     }
 }

@@ -30,11 +30,18 @@ export default class Items extends LightningElement {
 
     // проброс событий вверх (родителю списка)
     handleAdd(event) {
+        const { itemId, name, description, price } = event.detail;
+
+        console.log(
+            '[Items] catch add event',
+            'itemId=', itemId,
+            'name=', name,
+            'description=', description,
+            'price=', price
+        );
         this.dispatchEvent(
             new CustomEvent('add', {
-                detail: event.detail,
-                bubbles: true,
-                composed: true
+                detail: event.detail
             })
         );
     }

@@ -6,7 +6,7 @@
         <visible>false</visible>
     </applicationVisibilities>
     <classAccesses>
-        <apexClass>ItemController.cls</apexClass>
+        <apexClass>ItemController</apexClass>
         <enabled>false</enabled>
     </classAccesses>
     <custom>true</custom>
