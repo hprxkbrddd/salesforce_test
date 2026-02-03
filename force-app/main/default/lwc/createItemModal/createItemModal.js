@@ -42,10 +42,6 @@ export default class CreateItemModal extends LightningModal {
         this.type = e.target.value;
     }
 
-    handleImageChange(e) {
-        this.imageUrl = e.target.value;
-    }
-
     handlePriceChange(e) {
         this.price = e.target.value;
     }
@@ -55,6 +51,8 @@ export default class CreateItemModal extends LightningModal {
     }
 
     handleSave() {
+
+
         this.close({
             name: this.name,
             description: this.description,

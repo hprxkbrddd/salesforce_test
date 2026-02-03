@@ -8,7 +8,6 @@ public with sharing class ItemController {
         @AuraEnabled public String description { get; set; }
         @AuraEnabled public String type { get; set; }
         @AuraEnabled public String family { get; set; }
-        @AuraEnabled public String imageUrl { get; set; }
         @AuraEnabled public Decimal price { get; set; }
     }
 
@@ -28,12 +27,14 @@ public with sharing class ItemController {
             throw new AuraHandledException('name is required');
         }
 
+        String imageUrl = searchImageUrl(req.name);
+
         Item__c item = new Item__c(
                 Name = req.name,
                 Description__c = req.description,
                 Type__c = req.type,
                 Family__c = req.family,
-                Image__c = req.imageUrl,
+                Image__c = imageUrl,
                 Price__c = req.price
         );
 
@@ -83,5 +84,35 @@ public with sharing class ItemController {
         soql += ' ORDER BY Name';
 
         return Database.query(soql);
+    }
+
+    public static String searchImageUrl(String query) {
+        HttpRequest req = new HttpRequest();
+        req.setMethod('GET');
+        req.setEndpoint(
+                'callout:unsplash/search/photos?query=' +
+                        EncodingUtil.urlEncode(query, 'UTF-8')
+        );
+
+        Http http = new Http();
+        HttpResponse res = http.send(req);
+
+        if (res.getStatusCode() != 200) {
+            throw new CalloutException('Unsplash error: ' + res.getStatus());
+        }
+
+        Map<String, Object> body =
+                (Map<String, Object>) JSON.deserializeUntyped(res.getBody());
+
+        List<Object> results = (List<Object>) body.get('results');
+        if (results.isEmpty()) return null;
+
+        Map<String, Object> first =
+                (Map<String, Object>) results[0];
+
+        Map<String, Object> urls =
+                (Map<String, Object>) first.get('urls');
+
+        return (String) urls.get('small'); // или 'regular'
     }
 }
