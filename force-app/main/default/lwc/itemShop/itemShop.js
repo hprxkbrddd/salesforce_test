@@ -10,8 +10,9 @@ import checkoutCart from '@salesforce/apex/PurchaseController.checkoutCart'
 import ShoppingCart from 'c/shoppingCart'
 import { CurrentPageReference } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
+import { NavigationMixin } from 'lightning/navigation';
 
-export default class ItemShop extends LightningElement {
+export default class ItemShop extends NavigationMixin(LightningElement) {
     search = '';
     familyFilter;
     typeFilter;
@@ -135,13 +136,14 @@ export default class ItemShop extends LightningElement {
             })
 
             this.cartItems = [];
-            this.dispatchEvent(
-                new ShowToastEvent({
-                    title: 'Checkout successful',
-                    message: 'Purchase id: '+purchaseId,
-                    variant: 'success'
-                })
-            )
+            this[NavigationMixin.Navigate]({
+                type: 'standard__recordPage',
+                attributes: {
+                    recordId: purchaseId,
+                    objectApiName: 'Purchase__c',
+                    actionName: 'view'
+                }
+            });
         }
     }
 
