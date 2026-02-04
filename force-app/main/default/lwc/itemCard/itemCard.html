@@ -9,10 +9,9 @@
             <div class="slds-col slds-size_1-of-1 slds-text-align_center">
                 <template lwc:if={hasImage}>
                     <img
-                            src={itemImage}
-                            alt={itemName}
-                            class="slds-m-bottom_x-small"
-                            style="max-height:110px; max-width:100%; object-fit:contain;"
+                        src={itemImage}
+                        alt={itemName}
+                        style="max-height:110px; max-width:100%; object-fit:contain; display:block; margin:0 auto;"
                     />
                 </template>
                 <template lwc:else>

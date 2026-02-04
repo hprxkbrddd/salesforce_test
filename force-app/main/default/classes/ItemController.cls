@@ -89,10 +89,7 @@ public with sharing class ItemController {
     public static String searchImageUrl(String query) {
         HttpRequest req = new HttpRequest();
         req.setMethod('GET');
-        req.setEndpoint(
-                'callout:unsplash/search/photos?query=' +
-                        EncodingUtil.urlEncode(query, 'UTF-8')
-        );
+        req.setEndpoint('callout:unsplash_api/search/photos?query=' + query);
 
         Http http = new Http();
         HttpResponse res = http.send(req);
