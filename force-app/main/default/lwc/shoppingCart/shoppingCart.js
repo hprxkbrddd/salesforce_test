@@ -6,8 +6,8 @@ import LightningModal from 'lightning/modal';
 import { api, track } from 'lwc'
 
 export default class ShoppingCart extends LightningModal {
-    @api cartItems = [];     // входные
-    @track localItems = [];  // локальная копия
+    @api cartItems = [];
+    @track localItems = [];
 
     totalItems = 0;
     grandTotal = 0;

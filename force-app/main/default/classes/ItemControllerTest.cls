@@ -37,7 +37,7 @@ private class ItemControllerTest {
         for (Schema.PicklistEntry e : vals) {
             if (e.isActive()) return e.getValue();
         }
-        return null; // если пиклисты пустые/все неактивны
+        return null;
     }
 
     private static ItemController.CreateItemRequest buildReq(String name) {
@@ -98,8 +98,6 @@ private class ItemControllerTest {
         System.assertEquals(req.type, saved.Type__c);
         System.assertEquals(req.price, saved.Price__c);
 
-        // Image__c может быть null, если изображение не найдено / клиент вернул null
-        // Проверяем только, что поле не "сломано" (не содержит пустую строку после trim, если заполнено)
         if (saved.Image__c != null) {
             System.assertNotEquals('', saved.Image__c.trim(), 'Image__c must not be blank when set');
         }
@@ -133,7 +131,6 @@ private class ItemControllerTest {
         String family1 = anyPick(Item__c.Family__c);
         String type1 = anyPick(Item__c.Type__c);
 
-        // Нужен второй family/type, если возможно, иначе тестируем хотя бы по одному фильтру.
         String family2 = family1;
         for (Schema.PicklistEntry e : Item__c.Family__c.getDescribe().getPicklistValues()) {
             if (e.isActive() && e.getValue() != family1) { family2 = e.getValue(); break; }
@@ -151,7 +148,7 @@ private class ItemControllerTest {
         };
 
         ItemController.SearchItemsRequest req = new ItemController.SearchItemsRequest();
-        req.searchValue = '   '; // должен трактоваться как null
+        req.searchValue = '   ';
         req.family = family1;
         req.type = type1;
 

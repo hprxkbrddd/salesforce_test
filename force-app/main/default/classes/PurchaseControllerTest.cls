@@ -201,4 +201,3 @@ private class PurchaseControllerTest {
         System.assertEquals(22, byItem.get(item2.Id).UnitCost__c);
     }
 }
-

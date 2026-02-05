@@ -36,6 +36,7 @@ public with sharing class PurchaseController {
             if (pos.amount == null || pos.amount <= 0) {
                 throw new AuraHandledException('amount must be > 0');
             }
+
             itemIds.add(pos.itemId);
         }
 
@@ -59,7 +60,6 @@ public with sharing class PurchaseController {
             }
 
             lines.add(new PurchaseLine__c(
-                    // Name можно убрать полностью, если не нужно
                     Name = item.Name + '-' + purchase.Id,
                     PurchaseId__c = purchase.Id,
                     ItemId__c = pos.itemId,

@@ -24,7 +24,6 @@ export default class Items extends LightningElement {
         return e.body?.message || e.message || 'Unknown error';
     }
 
-    // проброс событий вверх (родителю списка)
     handleAdd(event) {
         const { itemId, name, description, price } = event.detail;
 

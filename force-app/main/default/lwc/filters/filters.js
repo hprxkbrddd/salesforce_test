@@ -5,8 +5,8 @@
 import { LightningElement, api } from 'lwc';
 
 export default class Filters extends LightningElement {
-    @api family = null;
-    @api type = null;
+    family = null;
+    type = null;
     @api itemsFound;
 
     familyOptions = [
@@ -25,59 +25,26 @@ export default class Filters extends LightningElement {
         { label: 'Type 4', value: 'Type 4' }
     ];
 
-    draftFamily = null;
-    draftType = null;
-
-    connectedCallback() {
-        this.syncDraftFromApi();
-    }
-
-    // если родитель обновит @api после рендера — синхронизируем черновик
-    renderedCallback() {
-        // дешёвый guard, чтобы не гонять присваивания бесконечно
-        if (this._draftSyncedOnce !== true) {
-            this.syncDraftFromApi();
-            this._draftSyncedOnce = true;
-        }
-    }
-
-    syncDraftFromApi() {
-        this.draftFamily = this.family ?? null;
-        this.draftType = this.type ?? null;
-    }
-
-    // биндинги в HTML должны ссылаться на family/type, поэтому прокидываем draft через getters
-    get familyValue() {
-        return this.draftFamily;
-    }
-
-    get typeValue() {
-        return this.draftType;
-    }
-
     handleFamilyChange(e) {
-        this.draftFamily = e.detail.value || null;
+        this.family = e.detail.value || null;
     }
 
     handleTypeChange(e) {
-        this.draftType = e.detail.value || null;
+        this.type = e.detail.value || null;
     }
 
     onFilterApplyClick() {
         this.dispatchEvent(
             new CustomEvent('apply', {
                 detail: {
-                    family: this.draftFamily,
-                    type: this.draftType
+                    family: this.family,
+                    type: this.type
                 }
             })
         );
     }
 
     onFilterResetClick() {
-        this.draftFamily = null;
-        this.draftType = null;
-
         this.dispatchEvent(
             new CustomEvent('reset', {
                 detail: {

@@ -89,7 +89,7 @@ public with sharing class ItemController {
     public static String searchImageUrl(String query) {
         HttpRequest req = new HttpRequest();
         req.setMethod('GET');
-        req.setEndpoint('callout:unsplash_api/search/photos?query=' + query);
+        req.setEndpoint('callout:unsplash_api/search/photos?query=' + query.deleteWhitespace());
 
         Http http = new Http();
         HttpResponse res = http.send(req);
@@ -110,6 +110,6 @@ public with sharing class ItemController {
         Map<String, Object> urls =
                 (Map<String, Object>) first.get('urls');
 
-        return (String) urls.get('small'); // или 'regular'
+        return (String) urls.get('small');
     }
 }

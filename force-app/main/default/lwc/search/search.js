@@ -2,7 +2,7 @@
  * Created by hprxkbrd on 1/31/26.
  */
 
-import { LightningElement, api } from 'lwc';
+import { LightningElement } from 'lwc';
 
 export default class Search extends LightningElement {
 

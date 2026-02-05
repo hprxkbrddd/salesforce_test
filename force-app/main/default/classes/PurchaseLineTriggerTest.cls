@@ -124,11 +124,9 @@ private class PurchaseLineTriggerTest {
 
         Test.startTest();
         insert new List<PurchaseLine__c>{
-                // p1: items=1+2=3, total=1*3 + 2*4 = 11
                 new PurchaseLine__c(PurchaseId__c = p1.Id, ItemId__c = i1.Id, Amount__c = 1, UnitCost__c = 3),
                 new PurchaseLine__c(PurchaseId__c = p1.Id, ItemId__c = i2.Id, Amount__c = 2, UnitCost__c = 4),
 
-                // p2: items=5, total=5*4 = 20
                 new PurchaseLine__c(PurchaseId__c = p2.Id, ItemId__c = i2.Id, Amount__c = 5, UnitCost__c = 4)
         };
         Test.stopTest();

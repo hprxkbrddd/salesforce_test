@@ -18,14 +18,20 @@
             </div>
 
             <!-- Account info -->
-            <div class="slds-col slds-grow slds-text-align_center">
-                <span class="slds-m-right_medium">Name: {accountName}</span>
-                <span class="slds-m-right_medium">Number: {accountNumber}</span>
-                <span>Industry: {accountIndustry}</span>
+            <div class="slds-col slds-grow slds-grid slds-wrap slds-text-align_center">
+                <div class="slds-size_1-of-1 slds-medium-size_1-of-3">
+                    Name: {accountName}
+                </div>
+                <div class="slds-size_1-of-1 slds-medium-size_1-of-3">
+                    Number: {accountNumber}
+                </div>
+                <div class="slds-size_1-of-1 slds-medium-size_1-of-3">
+                    Industry: {accountIndustry}
+                </div>
             </div>
 
             <!-- Cart -->
-            <div class="slds-col">
+            <div class="slds-col slds-grid slds-grid_align-end">
                 <lightning-button
                         label="Cart"
                         onclick={handleOpenCart}>

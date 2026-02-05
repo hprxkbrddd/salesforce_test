@@ -27,6 +27,9 @@ export default class CreateItemModal extends LightningModal {
     ];
 
     handleNameChange(e) {
+        const value = e.target.value;
+        if (!value || value.trim() === '') return;
+        this.name = value;
         this.name = e.target.value;
     }
 
@@ -47,12 +50,34 @@ export default class CreateItemModal extends LightningModal {
     }
 
     handleCancel() {
-        this.close(); // без результата
+        this.close();
+    }
+
+    validate() {
+        const inputs = [
+            ...this.template.querySelectorAll('lightning-input'),
+            ...this.template.querySelectorAll('lightning-combobox')
+        ];
+
+        inputs.forEach((c) => c.reportValidity());
+
+        const ok = inputs.every((c) => c.checkValidity());
+
+        if (ok && (this.price === null || Number.isNaN(this.price) || this.price < 0)) {
+            const priceCmp = this.template.querySelector('[data-id="price"]');
+            if (priceCmp) {
+                priceCmp.setCustomValidity('Price must be a number >= 0');
+                priceCmp.reportValidity();
+                priceCmp.setCustomValidity('');
+            }
+            return false;
+        }
+
+        return ok;
     }
 
     handleSave() {
-
-
+        if (!this.validate()) return;
         this.close({
             name: this.name,
             description: this.description,

@@ -187,11 +187,16 @@ export default class ItemShop extends NavigationMixin(LightningElement) {
                 }
             ];
         }
+        const d = new Date();
+        const time =
+            String(d.getHours()).padStart(2, '0') + ':' +
+            String(d.getMinutes()).padStart(2, '0') + ':' +
+            String(d.getSeconds()).padStart(2, '0');
 
         this.dispatchEvent(
             new ShowToastEvent({
                 title: 'Added to cart',
-                message: 'Item '+name+' has been added to the cart',
+                message: `Item ${name} has been added to the cart (${time})`,
                 variant: 'success'
             })
         );

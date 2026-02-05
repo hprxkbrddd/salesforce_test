@@ -14,12 +14,11 @@
     </header>
 
     <!-- BODY -->
-    <div class="body slds-grid slds-gutters">
+    <div class="body slds-grid slds-wrap slds-gutters">
         <!-- LEFT CONTENT -->
-        <main class="slds-col slds-size_1-of-1 slds-large-size_3-of-4">
+        <main class="slds-col slds-size_1-of-1 slds-large-size_3-of-4 slds-order_2 slds-large-order_1">
             <!-- SEARCH -->
             <c-search
-                    value={search}
                     onsearch={loadItems}
                     onchange={handleSearchChange}
             ></c-search>
@@ -36,11 +35,9 @@
         </main>
 
         <!-- RIGHT SIDEBAR -->
-        <aside class="slds-col slds-size_1-of-1 slds-large-size_1-of-4">
+        <aside class="slds-col slds-size_1-of-1 slds-large-size_1-of-4 slds-order_1 slds-large-order_2">
             <section class="filters-panel slds-p-around_medium">
                 <c-filters
-                    family={familyFilter}
-                    type={typeFilter}
                     onapply={handleFilterApply}
                     onreset={handleFilterReset}
                     items-found={itemsFound}
