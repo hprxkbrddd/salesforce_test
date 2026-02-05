@@ -1,0 +1,24 @@
+{
+  "name": "item_shop_tool",
+  "sourceApiVersion": "65.0",
+  "packageDirectories": [
+    {
+      "versionName": "ver 0.1",
+      "versionNumber": "0.1.0.NEXT",
+      "path": "force-app",
+      "default": true,
+      "package": "Item Shop Tool",
+      "versionDescription": ""
+    }
+  ],
+  "replacements": [],
+  "plugins": {
+    "illuminatedCloud2": {
+      "format": "metadata"
+    }
+  },
+  "packageAliases": {
+    "Item Shop Tool": "0HogL0000000tULSAY",
+    "Item Shop Tool@0.1.0-1": "04tgL000000BBRZQA4"
+  }
+}
